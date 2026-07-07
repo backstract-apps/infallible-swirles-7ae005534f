@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: infallible-swirles-7ae005534f-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-780ce0-coll-3b16000b08e845eb9a057921fe446fad/ # e.g. /infallible-naveen-... infallible-swirles-7ae005534f/
+  scaleTargetRef:
+    name: infallible-swirles-7ae005534f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: infallible-swirles-7ae005534f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
